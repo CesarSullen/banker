@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+		/>
+
+		<meta property="og:title" content="Banker" />
+		<meta property="og:description" content="Gestión del banco: recolectores, resultados y premios" />
+		<meta property="og:type" content="website" />
+		<meta property="og:image" content="./assets/opengraph/opengraph.png" />
+
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Banker" />
+		<meta name="theme-color" content="#0d0d0d" />
+		<meta
+			name="apple-mobile-web-app-status-bar-style"
+			content="black-translucent"
+		/>
+		<link rel="icon" type="image/png" href="./assets/opengraph/icon-192.png" />
+		<link rel="apple-touch-icon" href="./assets/opengraph/icon-192.png" />
+
+		<link rel="stylesheet" href="./css/style.css" />
+		<link rel="manifest" href="./manifest.json" />
+		<title>Banker</title>
+	</head>
+	<body>
+		<section class="auth" data-bind="auth" hidden>
+			<div class="auth-card">
+				<div class="auth-brand">
+					<img class="auth-logo" src="./assets/opengraph/icon-192.png" alt="" />
+					<h1>Banker</h1>
+				</div>
+
+				<div class="segmented" data-bind="auth-tabs">
+					<button class="segment active" data-action="auth-tab" data-tab="login">Entrar</button>
+					<button class="segment" data-action="auth-tab" data-tab="register">Crear cuenta</button>
+				</div>
+
+				<div class="auth-form active" data-auth-form="login">
+					<div class="form-group">
+						<label class="form-label" for="login-identifier">Correo o teléfono</label>
+						<input class="form-input" id="login-identifier" type="text" placeholder="tu@correo.com o +34 600 000 000"
+							autocomplete="username" autocapitalize="none" spellcheck="false" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="login-password">Contraseña</label>
+						<input class="form-input" id="login-password" type="password" placeholder="Tu contraseña"
+							autocomplete="current-password" />
+					</div>
+					<button class="auth-link" data-action="auth-tab" data-tab="forgot">¿Olvidaste tu contraseña?</button>
+					<button class="btn btn-primary" data-action="login">Entrar</button>
+					<button class="btn btn-oauth" data-action="google">
+						<img src="./assets/icons/google-logo.svg" alt="" />
+						Continuar con Google
+					</button>
+					<p class="auth-note">
+						Si ya tienes cuenta en STOX u OnlyFrens, entra con el mismo correo, teléfono o Google.
+					</p>
+				</div>
+
+				<div class="auth-form" data-auth-form="register">
+					<div class="form-group">
+						<label class="form-label" for="register-identifier">Correo o teléfono</label>
+						<input class="form-input" id="register-identifier" type="text" placeholder="tu@correo.com o +34 600 000 000"
+							autocomplete="username" autocapitalize="none" spellcheck="false" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="register-password">Contraseña</label>
+						<input class="form-input" id="register-password" type="password" placeholder="Mínimo 6 caracteres"
+							autocomplete="new-password" />
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="register-confirm">Confirmar contraseña</label>
+						<input class="form-input" id="register-confirm" type="password" placeholder="Repite la contraseña"
+							autocomplete="new-password" />
+					</div>
+					<p class="auth-note" data-bind="phone-note" hidden>
+						Para recuperar la contraseña tendrás que añadir un correo en los ajustes de tu cuenta.
+					</p>
+					<button class="btn btn-primary" data-action="register">Crear cuenta</button>
+					<button class="btn btn-oauth" data-action="google">
+						<img src="./assets/icons/google-logo.svg" alt="" />
+						Continuar con Google
+					</button>
+				</div>
+
+				<div class="auth-form" data-auth-form="forgot">
+					<p class="auth-note">Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.</p>
+					<div class="form-group">
+						<label class="form-label" for="forgot-email">Correo electrónico</label>
+						<input class="form-input" id="forgot-email" type="email" placeholder="tu@correo.com" autocomplete="email" />
+					</div>
+					<button class="btn btn-primary" data-action="forgot">Enviar enlace</button>
+					<button class="auth-link" data-action="auth-tab" data-tab="login">Volver a entrar</button>
+				</div>
+
+				<div class="auth-form" data-auth-form="reset">
+					<p class="auth-note">Escribe tu contraseña nueva.</p>
+					<div class="form-group">
+						<label class="form-label" for="reset-password">Contraseña nueva</label>
+						<input class="form-input" id="reset-password" type="password" placeholder="Mínimo 6 caracteres"
+							autocomplete="new-password" />
+					</div>
+					<button class="btn btn-primary" data-action="reset">Guardar contraseña</button>
+				</div>
+			</div>
+		</section>
+
+		<nav class="nav" data-bind="nav" hidden>
+			<div class="brand">
+				<img class="brand-logo" src="./assets/opengraph/icon-192.png" alt="" />
+				<span class="brand-name">Banker</span>
+			</div>
+			<button class="nav-item active" data-action="view" data-view="home">
+				<span class="icon icon-house"></span>
+				<span class="nav-label">Inicio</span>
+			</button>
+			<button class="nav-item" data-action="view" data-view="collectors">
+				<span class="icon icon-users-three"></span>
+				<span class="nav-label">Recolectores</span>
+			</button>
+			<button class="nav-item" data-action="view" data-view="prizes">
+				<span class="icon icon-trophy"></span>
+				<span class="nav-label">Premios</span>
+			</button>
+			<button class="nav-item" data-action="view" data-view="history">
+				<span class="icon icon-clock-counter-clockwise"></span>
+				<span class="nav-label">Historial</span>
+			</button>
+			<button class="nav-item" data-action="view" data-view="settings">
+				<span class="icon icon-gear-six"></span>
+				<span class="nav-label">Ajustes</span>
+			</button>
+			<button class="btn btn-primary nav-cta" data-action="focus-result">Cargar resultado</button>
+		</nav>
+
+		<div class="app-shell" data-bind="shell" hidden>
+			<header class="top-bar">
+				<h1 class="view-title" data-bind="title">Inicio</h1>
+				<div class="top-actions">
+					<span class="chip chip-offline" data-bind="offline" hidden>Sin conexión</span>
+					<button class="icon-btn" data-action="refresh" aria-label="Actualizar">
+						<span class="icon icon-arrows-clockwise"></span>
+					</button>
+				</div>
+			</header>
+
+			<main class="app-container">
+				<div class="draw-picker" data-bind="picker">
+					<div class="day-nav">
+						<button class="icon-btn" data-action="day-prev" aria-label="Día anterior">
+							<span class="icon icon-caret-left"></span>
+						</button>
+						<span class="day-label" data-bind="day-label">Hoy</span>
+						<button class="icon-btn" data-action="day-next" aria-label="Día siguiente">
+							<span class="icon icon-caret-right"></span>
+						</button>
+					</div>
+					<div class="segmented">
+						<button class="segment" data-action="slot" data-slot="midday">
+							<span class="icon icon-sun"></span>
+							Mediodía
+						</button>
+						<button class="segment" data-action="slot" data-slot="evening">
+							<span class="icon icon-moon"></span>
+							Noche
+						</button>
+					</div>
+				</div>
+
+				<section class="view active" data-view-id="home">
+					<div data-bind="home"></div>
+				</section>
+
+				<section class="view" data-view-id="collectors">
+					<div data-bind="collectors"></div>
+				</section>
+
+				<section class="view" data-view-id="prizes">
+					<div data-bind="prizes"></div>
+				</section>
+
+				<section class="view" data-view-id="history">
+					<div data-bind="history"></div>
+				</section>
+
+				<section class="view" data-view-id="settings">
+					<div data-bind="settings"></div>
+				</section>
+			</main>
+		</div>
+
+		<div class="modal modal-dialog" data-modal="rename">
+			<div class="modal-sheet">
+				<div class="modal-head">
+					<h2>Renombrar recolector</h2>
+					<button class="icon-btn" data-action="close-modal" aria-label="Cerrar">
+						<span class="icon icon-x"></span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<input class="form-input" id="rename-input" type="text" maxlength="40" autocomplete="off" />
+				</div>
+				<div class="modal-foot">
+					<button class="btn btn-primary btn-block" data-action="save-rename">Guardar</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="modal modal-dialog" data-modal="ui">
+			<div class="modal-sheet">
+				<div class="modal-body">
+					<p class="ui-message" data-bind="ui-message"></p>
+				</div>
+				<div class="modal-foot ui-actions" data-bind="ui-actions"></div>
+			</div>
+		</div>
+
+		<div class="toast-container" data-bind="toasts"></div>
+
+		<script src="./js/main.js"></script>
+	</body>
+</html>
