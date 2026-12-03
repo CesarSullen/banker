@@ -107,6 +107,8 @@
 					</div>
 					<button class="btn btn-primary" data-action="reset">Guardar contraseña</button>
 				</div>
+
+				<button class="auth-link auth-close" data-action="auth-close" data-bind="auth-close">Seguir viendo la app</button>
 			</div>
 		</section>
 
@@ -143,7 +145,7 @@
 				<h1 class="view-title" data-bind="title">Inicio</h1>
 				<div class="top-actions">
 					<span class="chip chip-offline" data-bind="offline" hidden>Sin conexión</span>
-					<button class="icon-btn" data-action="refresh" aria-label="Actualizar">
+					<button class="icon-btn" data-action="refresh" data-bind="refresh" aria-label="Actualizar">
 						<span class="icon icon-arrows-clockwise"></span>
 					</button>
 				</div>
@@ -211,6 +213,36 @@
 			</div>
 		</div>
 
+		<div class="modal modal-dialog" data-modal="premium">
+			<div class="modal-sheet">
+				<div class="modal-head">
+					<h2>Banker Premium</h2>
+					<button class="icon-btn" data-action="close-premium" aria-label="Cerrar">
+						<span class="icon icon-x"></span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<ul class="premium-features">
+						<li>Resultados del Pick 3 y el Pick 4</li>
+						<li>Recolectores vinculados sin límite</li>
+						<li>Premios y balance de cada sorteo</li>
+						<li>Historial de sorteos</li>
+					</ul>
+					<div class="premium-price">
+						<strong>80 USD</strong>
+						<span>/siempre</span>
+					</div>
+					<p class="card-help">
+						La activación es manual: escríbenos por WhatsApp y activamos tu cuenta. Después pulsa "Ya lo activé".
+					</p>
+				</div>
+				<div class="modal-foot premium-actions">
+					<a class="btn btn-primary btn-block" data-bind="premium-link" target="_blank" rel="noopener">Activar por WhatsApp</a>
+					<button class="btn btn-block" data-action="check-premium">Ya lo activé</button>
+				</div>
+			</div>
+		</div>
+
 		<div class="modal modal-dialog" data-modal="ui">
 			<div class="modal-sheet">
 				<div class="modal-body">
@@ -222,6 +254,7 @@
 
 		<div class="toast-container" data-bind="toasts"></div>
 
+		<script src="./js/push.js"></script>
 		<script src="./js/main.js"></script>
 	</body>
 </html>
